@@ -7,8 +7,8 @@ priced in USDC; this crate lets Jupiter quote and route swaps on those curves.
 | | |
 |---|---|
 | Program | `CDPwGWGWbAE8FL5f2oVdzfkTutrnsKJcAcgqWktC3dwZ` (mainnet and devnet) |
-| Deployed build | N+3 since 2026-11-09, executable hash `699109070811c9aff4c51bba212d70d90410974eb6bc32f709436387f8511564` |
-| Verified source | [`Pepperoni-team/custom-program` at `770c33a`](https://github.com/Pepperoni-team/custom-program/tree/770c33aa9bc1e992a68e59e2d2883042cbf98e33), the commit whose verifiable build gives that hash ([OtterSec's status](https://verify.osec.io/status/CDPwGWGWbAE8FL5f2oVdzfkTutrnsKJcAcgqWktC3dwZ)) |
+| Deployed build | N+4 since 2026-11-27, executable hash `8472d531ff6b520a0a8679123c5ea1d7b517e69129a09b988b444bbf503fe40f` |
+| Verified source | [`Pepperoni-team/custom-program` at `d8c52db`](https://github.com/Pepperoni-team/custom-program/tree/d8c52db3068d36c99f145801e7b07a28bacd6c51), the commit whose verifiable build gives that hash ([OtterSec's status](https://verify.osec.io/status/CDPwGWGWbAE8FL5f2oVdzfkTutrnsKJcAcgqWktC3dwZ)) |
 | Upgrade authority | a Squads v4 multisig vault |
 | Global USDC config | `CuC2WeLhhwVA65gYCKk2Zu12kC5uGJSyriFKWJwkT9F9` (`UsdcConfig`, one address on every cluster) |
 | Market key | the curve's PDA (`CurveUsdc`, seeds and bump checked) |
@@ -58,8 +58,8 @@ cargo test --locked
 41 tests, all passing on the deployed program's bytes: 26 unit tests; 7 pools written from the golden
 vectors; 4 devnet curves (an equity curve fresh and one buy away from graduation, a revenue curve inside
 and past its raise); 4 mainnet curves (two revenue curves inside their raise, two equity curves),
-snapshotted by Jupiter's test kit into `tests/fixtures/accounts/` (last on 2026-11-11, under the
-deployed build) and committed, so the suite runs
+snapshotted by Jupiter's test kit into `tests/fixtures/accounts/` (last on 2026-11-11, under N+3;
+N+4 left the curve's accounts and swap instructions as they were) and committed, so the suite runs
 offline. Jupiter's kit (`assert_pool_parity`) checks each quote's `out_amount` against what the program
 delivers in LiteSVM; the suite's own harness checks the source's change against `in_amount`, the fee
 accounts against `fee_amount`, both vaults and the curve's counters.
